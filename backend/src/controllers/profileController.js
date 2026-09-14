@@ -541,7 +541,7 @@ export const createTelegramSession = async (req, res) => {
       });
     }
 
-    const token = createTelegramVerificationToken(id, phone);
+    const token = await createTelegramVerificationToken(id, phone);
     const botUsername = process.env.TELEGRAM_BOT_USERNAME || 'localservicesverifybot';
     const botUrl = `https://t.me/${botUsername}?start=${token}`;
 
