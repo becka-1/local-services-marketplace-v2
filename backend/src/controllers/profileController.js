@@ -159,12 +159,35 @@ export const updateProfile = async (req, res) => {
       });
     }
 
+    const cleanEmail = email && email.trim() ? email.trim().toLowerCase() : null;
+    if (cleanEmail) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(cleanEmail)) {
+        return res.status(400).json({
+          message: "Invalid email address format.",
+        });
+      }
+    }
+
     await client.query("BEGIN");
 
     const existingResult = await client.query('SELECT email, phone FROM profiles WHERE user_id = $1', [id]);
     const existing = existingResult.rows[0];
 
-    const resetEmailVerified = existing && existing.email !== (email?.trim() || null);
+    if (cleanEmail && existing && existing.email !== cleanEmail) {
+      const emailCollision = await client.query(
+        'SELECT id FROM users WHERE email = $1 AND id != $2',
+        [cleanEmail, id]
+      );
+      if (emailCollision.rows.length > 0) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({
+          message: "This email address is already in use by another account.",
+        });
+      }
+    }
+
+    const resetEmailVerified = existing && existing.email !== cleanEmail;
     const resetPhoneVerified = existing && existing.phone !== phone.trim();
 
     const profileResult = await client.query(
@@ -198,7 +221,7 @@ export const updateProfile = async (req, res) => {
         name.trim(),
         bio?.trim() || null,
         phone.trim(),
-        email?.trim() || null,
+        cleanEmail,
         location?.trim() || null,
         website?.trim() || null,
         id,
@@ -495,12 +518,21 @@ export const verifyCode = async (req, res) => {
       return res.status(400).json({ message: "Invalid verification code." });
     }
 
-    const columnToUpdate = type === 'email' ? 'email_verified' : 'phone_verified';
-    
-    await db.query(
-      `UPDATE profiles SET ${columnToUpdate} = true WHERE user_id = $1`,
-      [id]
-    );
+    if (type === 'email') {
+      await db.query(
+        `UPDATE profiles SET email_verified = true, updated_at = CURRENT_TIMESTAMP WHERE user_id = $1`,
+        [id]
+      );
+      await db.query(
+        `UPDATE users SET email = (SELECT email FROM profiles WHERE user_id = $1) WHERE id = $1`,
+        [id]
+      );
+    } else {
+      await db.query(
+        `UPDATE profiles SET phone_verified = true, updated_at = CURRENT_TIMESTAMP WHERE user_id = $1`,
+        [id]
+      );
+    }
 
     otpStore.delete(storeKey);
 

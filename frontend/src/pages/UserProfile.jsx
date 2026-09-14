@@ -8,6 +8,7 @@ import { API_URL } from "../services/api.js";
 import ProfileAvatar from "../components/ProfileAvatar.jsx";
 import ServiceCard from "../components/ServiceCard.jsx";
 import TelegramVerificationModal from "../components/TelegramVerificationModal.jsx";
+import VerificationModal from "../components/VerificationModal.jsx";
 import { getSocket } from "../services/socket.js";
 import "./UserProfile.css";
 
@@ -47,16 +48,14 @@ const UserProfile = () => {
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
 
-  /* email visibility toggle (stored only locally until saved) */
-  const [emailVisible, setEmailVisible] = useState(false);
-
   /* social links */
   const [showSocialForm, setShowSocialForm] = useState(false);
   const [socialPlatform, setSocialPlatform] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
 
-  /* telegram verification modal */
+  /* verification modals */
   const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
+  const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
 
   const isOwnProfile = Number(id) === Number(currentUserId);
   const isAdmin = currentUser?.role === 'admin';
@@ -87,7 +86,6 @@ const UserProfile = () => {
         ]);
         setProfile(profileData);
         setServices(serviceData || []);
-        setEmailVisible(!!profileData.email_visible);
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load user profile.");
       } finally {
@@ -133,7 +131,6 @@ const UserProfile = () => {
     if (pendingPicturePreview) { URL.revokeObjectURL(pendingPicturePreview); setPendingPicturePreview(null); }
     setPendingPictureRemove(false);
     setSaveError("");
-    setEmailVisible(!!profile?.email_visible);
     setShowSocialForm(false);
   };
 
@@ -152,11 +149,9 @@ const UserProfile = () => {
       formData.append('name', pendingChanges.name ?? profile.name ?? '');
       formData.append('phone', pendingChanges.phone ?? profile.phone ?? '');
       // optional fields
-      ['bio', 'location', 'website'].forEach(f => {
+      ['bio', 'email', 'location', 'website'].forEach(f => {
         formData.append(f, pendingChanges[f] ?? profile[f] ?? '');
       });
-      // email visibility
-      formData.append('email_visible', emailVisible ? '1' : '0');
 
       if (pendingPictureFile) formData.append("profile_picture", pendingPictureFile);
 
@@ -164,7 +159,6 @@ const UserProfile = () => {
 
       const updated = await getProfile(id);
       setProfile(updated);
-      setEmailVisible(!!updated.email_visible);
       setPendingChanges({});
       setPendingPictureFile(null);
       setPendingPicturePreview(null);
@@ -447,34 +441,49 @@ const UserProfile = () => {
               <h3 className="info-section-label">Contact & Info</h3>
               <div className="contact-items">
 
-                {/* Email — read-only with visibility toggle */}
-                {(profile.email || currentUser?.email) && (
+                {/* Email */}
+                {(canEdit || dv.email) && (
                   <div className="contact-item">
                     <span className="contact-icon"><i className="fa-solid fa-envelope"></i></span>
                     <div className="contact-text">
                       {isEditing ? (
-                        <div className="email-edit-row">
-                          <span className="contact-value email-readonly">
-                            {profile.email || currentUser?.email}
-                          </span>
-                          <label className="email-visibility-toggle" title={emailVisible ? "Hide email from others" : "Show email publicly"}>
-                            <input
-                              type="checkbox"
-                              checked={emailVisible}
-                              onChange={e => setEmailVisible(e.target.checked)}
-                            />
-                            <span className="toggle-label">
-                              <i className={`fa-solid ${emailVisible ? 'fa-eye' : 'fa-eye-slash'}`}></i>
-                              {emailVisible ? " Public" : " Hidden"}
+                        <input
+                          className="contact-input"
+                          type="email"
+                          name="email"
+                          value={dv.email || ""}
+                          onChange={handleFieldChange}
+                          placeholder="Email address…"
+                        />
+                      ) : dv.email ? (
+                        <div className="contact-phone-row">
+                          <a href={`mailto:${dv.email}`} className="contact-value link-highlight">
+                            {dv.email}
+                          </a>
+                          {profile?.email_verified ? (
+                            <span className="phone-badge phone-badge-verified" title="Email verified">
+                              <i className="fa-solid fa-circle-check"></i> Verified
                             </span>
-                          </label>
+                          ) : (
+                            <div className="phone-badge-group">
+                              <span className="phone-badge phone-badge-unverified" title="Email not verified">
+                                <i className="fa-solid fa-circle-exclamation"></i> Unverified
+                              </span>
+                              {isOwnProfile && (
+                                <button
+                                  type="button"
+                                  className="btn-verify-phone"
+                                  onClick={() => setIsEmailModalOpen(true)}
+                                  title="Verify email address"
+                                >
+                                  Verify Now
+                                </button>
+                              )}
+                            </div>
+                          )}
                         </div>
                       ) : (
-                        isOwnProfile || (emailVisible && profile.email) ? (
-                          <a href={`mailto:${profile.email || currentUser?.email}`} className="contact-value link-highlight">
-                            {profile.email || currentUser?.email}
-                          </a>
-                        ) : null
+                        <span className="empty-info-note">No email provided.</span>
                       )}
                     </div>
                   </div>
@@ -553,7 +562,7 @@ const UserProfile = () => {
                   </div>
                 )}
 
-                {!canEdit && !dv.phone && !dv.location && !dv.website && !(emailVisible && profile.email) && (
+                {!canEdit && !dv.phone && !dv.email && !dv.location && !dv.website && (
                   <p className="empty-info-note">No public contact info provided.</p>
                 )}
               </div>
@@ -665,6 +674,25 @@ const UserProfile = () => {
               setProfile(updated);
             } catch (err) {
               console.error("Failed to refresh profile:", err);
+            }
+          }}
+        />
+      )}
+
+      {/* Email Verification Modal */}
+      {isOwnProfile && (
+        <VerificationModal
+          isOpen={isEmailModalOpen}
+          onClose={() => setIsEmailModalOpen(false)}
+          userId={id}
+          type="email"
+          contactValue={profile?.email}
+          onVerified={async () => {
+            try {
+              const updated = await getProfile(id);
+              setProfile(updated);
+            } catch (err) {
+              console.error("Failed to refresh profile after email verification:", err);
             }
           }}
         />
