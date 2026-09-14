@@ -6,7 +6,7 @@ import { useUser } from '../context/UserContext.jsx';
 import { login, googleLogin as apiGoogleLogin } from '../services/authApi.js';
 import './AuthModals.css';
 
-const LoginModal = ({ isOpen, onClose, onSwitchToSignup }) => {
+const LoginModal = ({ isOpen, onClose, onSwitchToSignup, onSwitchToForgotPassword }) => {
   const { refreshCurrentUser } = useUser();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -75,13 +75,24 @@ const LoginModal = ({ isOpen, onClose, onSwitchToSignup }) => {
               />
             </div>
             <div className="form-group">
-              <label>Password</label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <label style={{ marginBottom: 0 }}>Password</label>
+                <button 
+                  type="button" 
+                  className="btn-link" 
+                  style={{ fontSize: '13px', padding: 0 }}
+                  onClick={onSwitchToForgotPassword}
+                >
+                  Forgot Password?
+                </button>
+              </div>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 placeholder="Enter your password"
+                style={{ marginTop: '8px' }}
               />
             </div>
             <button type="submit" className="btn-primary auth-btn-submit" disabled={loading}>

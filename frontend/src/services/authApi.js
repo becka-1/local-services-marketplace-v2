@@ -39,3 +39,13 @@ export const getMe = async () => {
   const response = await api.get("/auth/me");
   return response.data;
 };
+
+export const forgotPasswordRequest = async (email) => {
+  const response = await api.post("/auth/forgot-password/request", { email });
+  return response.data;
+};
+
+export const forgotPasswordReset = async (data) => {
+  const response = await api.post("/auth/forgot-password/reset", data);
+  return response.data;
+};

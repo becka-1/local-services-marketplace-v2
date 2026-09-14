@@ -18,7 +18,7 @@ const getCookieOptions = () => ({
 });
 
 const pendingRegistrations = new Map();
-
+const pendingResets = new Map();
 export const registerRequest = async (req, res) => {
   try {
     const { email, password, name, phone } = req.body;
@@ -283,5 +283,91 @@ export const googleLogin = async (req, res) => {
       return res.status(401).json({ message: 'Invalid or expired Google token.' });
     }
     res.status(500).json({ message: 'Server error during Google login.' });
+  }
+};
+
+export const forgotPasswordRequest = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({ message: 'Email is required.' });
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return res.status(400).json({ message: 'Invalid email address format.' });
+    }
+
+    const userResult = await db.query('SELECT id, email FROM users WHERE email = $1', [email]);
+    
+    // Always return success to prevent email enumeration, but only send if user exists
+    if (userResult.rows.length === 0) {
+      return res.status(200).json({ message: 'If an account with that email exists, we have sent a password reset code.' });
+    }
+
+    const user = userResult.rows[0];
+
+    const code = Math.floor(100000 + Math.random() * 900000).toString();
+    const expiresAt = Date.now() + 15 * 60 * 1000;
+
+    pendingResets.set(email, {
+      userId: user.id,
+      code,
+      expiresAt
+    });
+
+    const emailSent = await sendVerificationEmail(email, code, 'password-reset');
+
+    if (!emailSent) {
+      pendingResets.delete(email);
+      return res.status(500).json({ message: 'Failed to send password reset email. Please try again.' });
+    }
+
+    res.status(200).json({ message: 'If an account with that email exists, we have sent a password reset code.' });
+  } catch (error) {
+    console.error('Forgot Password Request Error:', error);
+    res.status(500).json({ message: 'Server error during forgot password request.' });
+  }
+};
+
+export const forgotPasswordReset = async (req, res) => {
+  try {
+    const { email, code, newPassword } = req.body;
+
+    if (!email || !code || !newPassword) {
+      return res.status(400).json({ message: 'Email, code, and new password are required.' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'Password must be at least 6 characters long.' });
+    }
+
+    const pendingReset = pendingResets.get(email);
+
+    if (!pendingReset) {
+      return res.status(400).json({ message: 'No pending password reset found for this email, or it has expired.' });
+    }
+
+    if (Date.now() > pendingReset.expiresAt) {
+      pendingResets.delete(email);
+      return res.status(400).json({ message: 'Reset code has expired. Please request a new one.' });
+    }
+
+    if (pendingReset.code !== code) {
+      return res.status(400).json({ message: 'Invalid reset code.' });
+    }
+
+    const saltRounds = 10;
+    const passwordHash = await bcrypt.hash(newPassword, saltRounds);
+
+    await db.query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, pendingReset.userId]);
+
+    pendingResets.delete(email);
+
+    res.status(200).json({ message: 'Password has been reset successfully.' });
+  } catch (error) {
+    console.error('Forgot Password Reset Error:', error);
+    res.status(500).json({ message: 'Server error during password reset.' });
   }
 };

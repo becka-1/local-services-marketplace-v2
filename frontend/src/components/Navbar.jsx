@@ -5,6 +5,7 @@ import { useTheme } from "../context/ThemeContext.jsx";
 import ProfileAvatar from "./ProfileAvatar.jsx";
 import LoginModal from "./LoginModal.jsx";
 import SignupModal from "./SignupModal.jsx";
+import ForgotPasswordModal from "./ForgotPasswordModal.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 import HamburgerToggle from "./HamburgerToggle.jsx";
 import { logout } from "../services/authApi.js";
@@ -16,6 +17,7 @@ const Navbar = () => {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showForgotPasswordModal, setShowForgotPasswordModal] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuTimeoutRef = useRef(null);
   const menuContainerRef = useRef(null);
@@ -200,6 +202,10 @@ const Navbar = () => {
           setShowLoginModal(false);
           setShowSignupModal(true);
         }}
+        onSwitchToForgotPassword={() => {
+          setShowLoginModal(false);
+          setShowForgotPasswordModal(true);
+        }}
       />
 
       <SignupModal
@@ -207,6 +213,15 @@ const Navbar = () => {
         onClose={() => setShowSignupModal(false)}
         onSwitchToLogin={() => {
           setShowSignupModal(false);
+          setShowLoginModal(true);
+        }}
+      />
+
+      <ForgotPasswordModal
+        isOpen={showForgotPasswordModal}
+        onClose={() => setShowForgotPasswordModal(false)}
+        onSwitchToLogin={() => {
+          setShowForgotPasswordModal(false);
           setShowLoginModal(true);
         }}
       />

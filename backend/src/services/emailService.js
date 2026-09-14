@@ -41,10 +41,11 @@ export const sendVerificationEmail = async (toEmail, code, type) => {
   const brevoKey = getBrevoKey();
   const sender = getSenderEmail();
 
-  const subject = type === 'phone' 
-    ? "Your Phone Verification Code" 
-    : "Your Email Verification Code";
-    
+  const subject = type === 'password-reset'
+    ? "Your Password Reset Code"
+    : type === 'phone' 
+      ? "Your Phone Verification Code" 
+      : "Your Email Verification Code";
   const text = `Your verification code is: ${code}\n\nUse this code to verify your ${type}. It expires in 10 minutes.`;
   const html = `<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
       <h2 style="color: #007bff; text-align: center;">Verification Code</h2>
