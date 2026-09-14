@@ -32,17 +32,39 @@ const Navbar = () => {
     }
   };
 
-  const handleMouseEnter = () => {
+  const lastHoverOpenTimeRef = useRef(0);
+
+  const isHoverSupported = () => {
+    return (
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(hover: hover)").matches
+    );
+  };
+
+  const handlePointerEnter = (e) => {
+    if (e.pointerType === "touch" || !isHoverSupported()) return;
     if (menuTimeoutRef.current) {
       clearTimeout(menuTimeoutRef.current);
     }
+    lastHoverOpenTimeRef.current = Date.now();
     setShowUserMenu(true);
   };
 
-  const handleMouseLeave = () => {
+  const handlePointerLeave = (e) => {
+    if (e.pointerType === "touch" || !isHoverSupported()) return;
     menuTimeoutRef.current = setTimeout(() => {
       setShowUserMenu(false);
     }, 200);
+  };
+
+  const handleTriggerClick = () => {
+    // If hover is supported and was just triggered recently (< 300ms), keep it open
+    if (isHoverSupported() && Date.now() - lastHoverOpenTimeRef.current < 300) {
+      setShowUserMenu(true);
+      return;
+    }
+    setShowUserMenu((prev) => !prev);
   };
 
   useEffect(() => {
@@ -55,8 +77,10 @@ const Navbar = () => {
       }
     };
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("touchstart", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("touchstart", handleClickOutside);
       if (menuTimeoutRef.current) {
         clearTimeout(menuTimeoutRef.current);
       }
@@ -106,13 +130,13 @@ const Navbar = () => {
                 <div
                   className="user-profile-menu-container"
                   ref={menuContainerRef}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
+                  onPointerEnter={handlePointerEnter}
+                  onPointerLeave={handlePointerLeave}
                 >
                   <button
                     type="button"
                     className="navbar-profile-trigger"
-                    onClick={() => setShowUserMenu((prev) => !prev)}
+                    onClick={handleTriggerClick}
                     aria-expanded={showUserMenu}
                     title="User menu"
                   >

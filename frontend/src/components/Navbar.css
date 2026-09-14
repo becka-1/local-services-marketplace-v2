@@ -42,8 +42,10 @@
   transition: opacity 0.15s;
 }
 
-.navbar-brand:hover {
-  opacity: 0.85;
+@media (hover: hover) {
+  .navbar-brand:hover {
+    opacity: 0.85;
+  }
 }
 
 .brand-icon {
@@ -88,10 +90,6 @@
   transition: color 0.15s;
 }
 
-.nav-link:hover {
-  color: var(--color-primary);
-}
-
 .btn-post-service {
   background-color: var(--color-primary);
   color: var(--color-surface) !important;
@@ -102,8 +100,14 @@
   transition: background-color 0.15s, transform 0.1s;
 }
 
-.btn-post-service:hover {
-  background-color: var(--color-dark);
+@media (hover: hover) {
+  .nav-link:hover {
+    color: var(--color-primary);
+  }
+
+  .btn-post-service:hover {
+    background-color: var(--color-dark);
+  }
 }
 
 .btn-post-service:active {
@@ -159,13 +163,6 @@
   transition: all 0.2s ease;
 }
 
-.navbar-messages-icon:hover {
-  background: var(--color-primary);
-  color: #ffffff;
-  border-color: var(--color-primary);
-  transform: translateY(-1px);
-}
-
 .auth-buttons {
   display: flex;
   align-items: center;
@@ -184,11 +181,6 @@
   transition: all 0.15s;
 }
 
-.btn-login-outline:hover {
-  background: var(--color-surface-muted);
-  border-color: var(--color-dark);
-}
-
 .btn-signup-solid {
   background: var(--color-dark);
   border: 1px solid var(--color-dark);
@@ -199,11 +191,6 @@
   color: var(--color-surface);
   cursor: pointer;
   transition: all 0.15s;
-}
-
-.btn-signup-solid:hover {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
 }
 
 .user-profile-menu-container {
@@ -223,8 +210,27 @@
   transition: background-color 0.15s;
 }
 
-.navbar-profile-trigger:hover {
-  background-color: var(--color-surface-muted);
+@media (hover: hover) {
+  .navbar-messages-icon:hover {
+    background: var(--color-primary);
+    color: #ffffff;
+    border-color: var(--color-primary);
+    transform: translateY(-1px);
+  }
+
+  .btn-login-outline:hover {
+    background: var(--color-surface-muted);
+    border-color: var(--color-dark);
+  }
+
+  .btn-signup-solid:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .navbar-profile-trigger:hover {
+    background-color: var(--color-surface-muted);
+  }
 }
 
 .user-name-display {
@@ -298,11 +304,6 @@
   transition: background-color 0.15s, color 0.15s;
 }
 
-.dropdown-item:hover {
-  background-color: var(--color-surface-muted);
-  color: var(--color-primary);
-}
-
 .btn-logout {
   width: 100%;
   text-align: left;
@@ -312,9 +313,16 @@
   color: var(--color-accent-orange);
 }
 
-.btn-logout:hover {
-  background-color: var(--color-surface-muted);
-  color: var(--color-dark);
+@media (hover: hover) {
+  .dropdown-item:hover {
+    background-color: var(--color-surface-muted);
+    color: var(--color-primary);
+  }
+
+  .btn-logout:hover {
+    background-color: var(--color-surface-muted);
+    color: var(--color-dark);
+  }
 }
 
 /* Responsive Styles */

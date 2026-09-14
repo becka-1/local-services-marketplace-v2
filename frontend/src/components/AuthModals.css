@@ -35,8 +35,17 @@
   transition: color 0.15s;
 }
 
-.auth-modal-close:hover {
-  color: var(--color-text);
+@media (hover: hover) {
+  .auth-modal-close:hover {
+    color: var(--color-text);
+  }
+}
+
+@media (hover: none) {
+  .auth-modal-close:active {
+    color: var(--color-text);
+    transform: scale(0.92);
+  }
 }
 
 .auth-modal-container h2 {
@@ -119,8 +128,17 @@
   transition: background-color 0.15s;
 }
 
-.auth-btn-submit:hover:not(:disabled) {
-  background-color: var(--color-dark);
+@media (hover: hover) {
+  .auth-btn-submit:hover:not(:disabled) {
+    background-color: var(--color-dark);
+  }
+}
+
+@media (hover: none) {
+  .auth-btn-submit:active:not(:disabled) {
+    background-color: var(--color-dark);
+    transform: scale(0.97);
+  }
 }
 
 .auth-btn-submit:disabled {
@@ -144,6 +162,15 @@
   padding: 0;
 }
 
-.btn-link:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .btn-link:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (hover: none) {
+  .btn-link:active {
+    text-decoration: underline;
+    opacity: 0.7;
+  }
 }

@@ -51,12 +51,15 @@
   color: #ffffff;
   text-decoration: none;
   font-size: 1.1rem;
-  transition: background-color 0.3s, transform 0.2s;
+  transition: background-color 0.3s, transform 0.2s, opacity 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.social-link:hover {
-  background-color: #219ebc;
-  transform: translateY(-3px);
+@media (hover: hover) {
+  .social-link:hover {
+    background-color: #219ebc;
+    transform: translateY(-3px);
+  }
 }
 
 .footer-heading {
@@ -71,6 +74,7 @@
 .footer-nav {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -78,11 +82,15 @@
   color: #a8dadc;
   text-decoration: none;
   font-size: 0.95rem;
-  transition: color 0.2s;
+  transition: color 0.2s, opacity 0.15s, transform 0.15s;
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.footer-link:hover {
-  color: #ffb703;
+@media (hover: hover) {
+  .footer-link:hover {
+    color: #ffb703;
+  }
 }
 
 .subscribe-text {
@@ -124,12 +132,15 @@
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.subscribe-button:hover {
-  background-color: #8ecae6;
-  color: #023047;
+@media (hover: hover) {
+  .subscribe-button:hover {
+    background-color: #8ecae6;
+    color: #023047;
+  }
 }
 
 .footer-bottom {
@@ -151,15 +162,40 @@
 .legal-link {
   color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
-  transition: color 0.2s;
+  transition: color 0.2s, opacity 0.15s, transform 0.15s;
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.legal-link:hover {
-  color: #ffffff;
+@media (hover: hover) {
+  .legal-link:hover {
+    color: #ffffff;
+  }
 }
 
 .legal-separator {
   color: rgba(255, 255, 255, 0.3);
+}
+
+@media (hover: none) {
+  .social-link:active {
+    transform: scale(0.9);
+    opacity: 0.75;
+    transition: transform 0.08s ease, opacity 0.08s ease;
+  }
+
+  .footer-link:active,
+  .legal-link:active {
+    transform: scale(0.97);
+    opacity: 0.7;
+    transition: transform 0.08s ease, opacity 0.08s ease;
+  }
+
+  .subscribe-button:active {
+    transform: scale(0.97);
+    filter: brightness(0.92);
+    transition: transform 0.08s ease, filter 0.08s ease;
+  }
 }
 
 /* Responsive adjustments */

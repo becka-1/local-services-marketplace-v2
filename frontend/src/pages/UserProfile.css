@@ -47,9 +47,12 @@
   border-radius: 8px;
   text-decoration: none;
   font-weight: 600;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-back-services:hover { background: var(--color-dark); }
+@media (hover: hover) {
+  .btn-back-services:hover { background: var(--color-dark); }
+}
 
 /* ─── Page Wrapper ────────────────────────────────────────── */
 .profile-page-wrapper {
@@ -189,9 +192,12 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.avatar-edit-btn:hover { background: rgba(0,0,0,0.8); }
+@media (hover: hover) {
+  .avatar-edit-btn:hover { background: rgba(0,0,0,0.8); }
+}
 
 .avatar-remove-btn {
   position: absolute;
@@ -204,6 +210,8 @@
   font-size: 0.7rem;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Identity block */
@@ -267,9 +275,12 @@
   display: flex; align-items: center; justify-content: center;
   font-size: 0.9rem;
   text-decoration: none;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.social-pill-btn:hover { background: var(--color-primary); color: var(--color-surface); transform: translateY(-2px); }
+@media (hover: hover) {
+  .social-pill-btn:hover { background: var(--color-primary); color: var(--color-surface); transform: translateY(-2px); }
+}
 
 .social-remove-btn {
   position: absolute;
@@ -282,6 +293,8 @@
   font-size: 0.6rem;
   cursor: pointer;
   display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .add-social-btn {
@@ -294,8 +307,11 @@
   font-size: 0.85rem;
   cursor: pointer;
   transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
-.add-social-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+@media (hover: hover) {
+  .add-social-btn:hover { border-color: var(--color-primary); color: var(--color-primary); }
+}
 
 .add-social-text {
   width: auto;
@@ -332,6 +348,7 @@
   transition: all 0.2s;
   text-decoration: none;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn-profile-edit {
@@ -339,9 +356,11 @@
   background: transparent;
   color: var(--color-primary);
 }
-.btn-profile-edit:hover {
-  background: var(--color-primary);
-  color: var(--color-surface);
+@media (hover: hover) {
+  .btn-profile-edit:hover {
+    background: var(--color-primary);
+    color: var(--color-surface);
+  }
 }
 
 .btn-my-requests {
@@ -349,9 +368,11 @@
   color: var(--color-text);
   border: 1.5px solid var(--color-light-blue);
 }
-.btn-my-requests:hover {
-  background: var(--color-light-blue);
-  color: var(--color-dark);
+@media (hover: hover) {
+  .btn-my-requests:hover {
+    background: var(--color-light-blue);
+    color: var(--color-dark);
+  }
 }
 
 .btn-message {
@@ -359,9 +380,11 @@
   color: var(--color-surface);
   border: 1.5px solid var(--color-primary);
 }
-.btn-message:hover {
-  background: var(--color-dark);
-  border-color: var(--color-dark);
+@media (hover: hover) {
+  .btn-message:hover {
+    background: var(--color-dark);
+    border-color: var(--color-dark);
+  }
 }
 
 /* ─── Social form ─────────────────────────────────────────── */
@@ -399,11 +422,15 @@
 .btn-cancel-social {
   padding: 7px 14px; border-radius: 8px; border: 1px solid var(--color-light-blue);
   background: transparent; color: var(--color-text-muted); cursor: pointer; font-size: 0.8rem;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
 .btn-save-social {
   padding: 7px 16px; border-radius: 8px; border: none;
   background: var(--color-primary); color: var(--color-surface); cursor: pointer;
   font-size: 0.8rem; font-weight: 600;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ─── Info grid ───────────────────────────────────────────── */
@@ -587,8 +614,11 @@
   font-size: 0.875rem; font-weight: 600;
   cursor: pointer; font-family: inherit;
   transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-cancel-changes:hover:not(:disabled) { color: var(--color-text); background: var(--color-light-blue); }
+@media (hover: hover) {
+  .btn-cancel-changes:hover:not(:disabled) { color: var(--color-text); background: var(--color-light-blue); }
+}
 .btn-cancel-changes:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .btn-save-changes {
@@ -599,9 +629,12 @@
   color: var(--color-surface);
   font-size: 0.875rem; font-weight: 600;
   cursor: pointer; font-family: inherit;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-save-changes:hover:not(:disabled) { background: var(--color-dark); transform: translateY(-1px); }
+@media (hover: hover) {
+  .btn-save-changes:hover:not(:disabled) { background: var(--color-dark); transform: translateY(-1px); }
+}
 .btn-save-changes:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 /* ─── Services section ────────────────────────────────────── */
@@ -653,9 +686,12 @@
   color: var(--color-surface);
   font-size: 0.875rem; font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-post-service-secondary:hover { background: var(--color-dark); transform: translateY(-1px); }
+@media (hover: hover) {
+  .btn-post-service-secondary:hover { background: var(--color-dark); transform: translateY(-1px); }
+}
 
 /* Filter bar */
 .services-filter-bar { margin-bottom: 20px; }
@@ -695,9 +731,12 @@
   background: none; border: none;
   color: var(--color-text-muted);
   cursor: pointer; font-size: 0.85rem;
-  transition: color 0.2s;
+  transition: color 0.2s, transform 0.15s, opacity 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.clear-search-btn:hover { color: var(--color-text); }
+@media (hover: hover) {
+  .clear-search-btn:hover { color: var(--color-text); }
+}
 
 /* Empty states */
 .empty-services-state {
@@ -728,20 +767,27 @@
   border-radius: 99px;
   text-decoration: none;
   font-weight: 600; font-size: 0.9rem;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-cta-primary:hover { background: var(--color-dark); }
+@media (hover: hover) {
+  .btn-cta-primary:hover { background: var(--color-dark); }
+}
 
 .btn-reset-search {
+  display: inline-block;
   padding: 8px 20px;
   border-radius: 8px;
   border: 1px solid var(--color-light-blue);
   background: var(--color-surface-muted);
   color: var(--color-text);
   cursor: pointer; font-size: 0.875rem; font-family: inherit;
-  transition: background 0.2s;
+  transition: background 0.2s, transform 0.15s, filter 0.15s;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn-reset-search:hover { background: var(--color-light-blue); }
+@media (hover: hover) {
+  .btn-reset-search:hover { background: var(--color-light-blue); }
+}
 
 /* Services grid */
 .profile-services-grid {
@@ -816,4 +862,37 @@
   .inline-social-form input { min-width: 0; }
   .social-form-actions { width: 100%; }
   .btn-cancel-social, .btn-save-social { flex: 1; text-align: center; }
+}
+
+/* ─── Touch / Non-Hover Press Effects ─────────────────────── */
+@media (hover: none) {
+  /* Round icon / small action buttons */
+  .avatar-edit-btn:active,
+  .avatar-remove-btn:active,
+  .social-pill-btn:active,
+  .social-remove-btn:active,
+  .add-social-btn:active,
+  .clear-search-btn:active {
+    transform: scale(0.9);
+    opacity: 0.75;
+    transition: transform 0.08s ease, opacity 0.08s ease;
+  }
+
+  /* Primary, secondary, pill & action buttons */
+  .btn-profile-edit:active,
+  .btn-profile-action:active,
+  .btn-my-requests:active,
+  .btn-message:active,
+  .btn-cancel-changes:active:not(:disabled),
+  .btn-save-changes:active:not(:disabled),
+  .btn-post-service-secondary:active,
+  .btn-cta-primary:active,
+  .btn-reset-search:active,
+  .btn-cancel-social:active,
+  .btn-save-social:active,
+  .btn-back-services:active {
+    transform: scale(0.97);
+    filter: brightness(0.92);
+    transition: transform 0.08s ease, filter 0.08s ease;
+  }
 }

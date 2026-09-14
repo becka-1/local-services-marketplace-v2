@@ -6,11 +6,6 @@
   padding: 16px;
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.service-card.modern:hover {
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.12);
 }
 
 .modern-image-wrapper {
@@ -102,10 +97,6 @@
   font-size: 0.9rem;
 }
 
-.modern-provider-link:hover .modern-provider-name {
-  text-decoration: underline;
-}
-
 .modern-location {
   font-size: 0.85rem;
   color: var(--color-text-muted);
@@ -132,15 +123,10 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease;
   flex-shrink: 0;
   padding: 0;
-}
-
-.modern-btn-icon:hover {
-  background: transparent;
-  color: #4a7496;
-  transform: scale(1.15);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .modern-btn-icon:disabled {
@@ -161,10 +147,33 @@
   font-weight: 700;
   letter-spacing: 0.5px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: transform 0.15s ease, background-color 0.2s ease, filter 0.15s ease, opacity 0.15s ease;
   text-transform: uppercase;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.modern-btn-primary:hover {
-  background-color: #4a7496;
+@media (hover: hover) {
+  .modern-btn-icon:hover {
+    background: transparent;
+    color: #4a7496;
+    transform: scale(1.15);
+  }
+
+  .modern-btn-primary:hover {
+    background-color: #4a7496;
+  }
+}
+
+@media (hover: none) {
+  .modern-btn-icon:active {
+    transform: scale(0.9);
+    opacity: 0.75;
+    transition: transform 0.08s ease, opacity 0.08s ease;
+  }
+
+  .modern-btn-primary:active {
+    transform: scale(0.97);
+    filter: brightness(0.92);
+    transition: transform 0.08s ease, filter 0.08s ease;
+  }
 }
