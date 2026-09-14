@@ -17,6 +17,7 @@ import conversationRoutes from './routes/conversationRoutes.js';
 
 import { initEmailService } from "./services/emailService.js";
 import { initializeSocket } from "./socket/socketHandler.js";
+import { initTelegramBot } from "./services/telegramBot.js";
 
 const app = express();
 const httpServer = createServer(app);
@@ -38,6 +39,7 @@ const io = new Server(httpServer, {
 });
 app.set('io', io);
 initializeSocket(io);
+initTelegramBot(io);
 
 app.get("/api/health", async (req, res) => {
   try {

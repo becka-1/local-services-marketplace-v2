@@ -531,6 +531,69 @@
 .contact-input:focus { border-color: var(--color-primary); }
 .contact-input::placeholder { color: var(--color-text-muted); opacity: 0.6; }
 
+/* Phone row with verification badge */
+.contact-phone-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.phone-badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.phone-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.phone-badge-verified {
+  background-color: rgba(16, 185, 129, 0.12);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.phone-badge-unverified {
+  background-color: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.25);
+}
+
+.btn-verify-phone {
+  background: linear-gradient(135deg, #2aabee, #229ed9);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (hover: hover) {
+  .btn-verify-phone:hover {
+    opacity: 0.9;
+  }
+}
+
+.btn-verify-phone:active {
+  transform: scale(0.95);
+}
+
 /* Email read-only row */
 .email-edit-row {
   display: flex;
@@ -890,7 +953,8 @@
   .btn-reset-search:active,
   .btn-cancel-social:active,
   .btn-save-social:active,
-  .btn-back-services:active {
+  .btn-back-services:active,
+  .btn-verify-phone:active {
     transform: scale(0.97);
     filter: brightness(0.92);
     transition: transform 0.08s ease, filter 0.08s ease;

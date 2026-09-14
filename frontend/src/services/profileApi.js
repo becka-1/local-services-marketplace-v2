@@ -71,3 +71,13 @@ export const confirmVerification = async (userId, type, code) => {
   const response = await api.post(`/profiles/${userId}/verify/confirm`, { type, code });
   return response.data;
 };
+
+export const createTelegramVerificationSession = async (userId) => {
+  const response = await api.post(`/profiles/${userId}/verify/telegram-session`);
+  return response.data;
+};
+
+export const checkPhoneVerificationStatus = async (userId) => {
+  const response = await api.get(`/profiles/${userId}/verify/phone-status`);
+  return response.data;
+};

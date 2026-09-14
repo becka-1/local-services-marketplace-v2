@@ -7,6 +7,8 @@ import { deleteService } from "../services/serviceApi.js";
 import { API_URL } from "../services/api.js";
 import ProfileAvatar from "../components/ProfileAvatar.jsx";
 import ServiceCard from "../components/ServiceCard.jsx";
+import TelegramVerificationModal from "../components/TelegramVerificationModal.jsx";
+import { getSocket } from "../services/socket.js";
 import "./UserProfile.css";
 
 /* ─────────────── helpers ─────────────── */
@@ -53,9 +55,25 @@ const UserProfile = () => {
   const [socialPlatform, setSocialPlatform] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
 
+  /* telegram verification modal */
+  const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
+
   const isOwnProfile = Number(id) === Number(currentUserId);
   const isAdmin = currentUser?.role === 'admin';
   const canEdit = isOwnProfile || isAdmin;
+
+  /* real-time listener for Telegram phone verification */
+  useEffect(() => {
+    if (!isOwnProfile) return;
+    const socket = getSocket();
+    const handlePhoneVerified = (data) => {
+      setProfile(prev => prev ? { ...prev, phone_verified: true, phone: data?.phone || prev.phone } : prev);
+    };
+    socket.on('phone_verified', handlePhoneVerified);
+    return () => {
+      socket.off('phone_verified', handlePhoneVerified);
+    };
+  }, [isOwnProfile]);
 
   /* ─── load ─── */
   useEffect(() => {
@@ -470,7 +488,30 @@ const UserProfile = () => {
                       {isEditing ? (
                         <input className="contact-input" type="tel" name="phone" value={dv.phone || ""} onChange={handleFieldChange} placeholder="Phone number…" />
                       ) : dv.phone ? (
-                        <a href={`tel:${dv.phone}`} className="contact-value link-highlight">{dv.phone}</a>
+                        <div className="contact-phone-row">
+                          <a href={`tel:${dv.phone}`} className="contact-value link-highlight">{dv.phone}</a>
+                          {profile?.phone_verified ? (
+                            <span className="phone-badge phone-badge-verified" title="Phone number verified">
+                              <i className="fa-solid fa-circle-check"></i> Verified
+                            </span>
+                          ) : (
+                            <div className="phone-badge-group">
+                              <span className="phone-badge phone-badge-unverified" title="Phone number not verified">
+                                <i className="fa-solid fa-circle-exclamation"></i> Unverified
+                              </span>
+                              {isOwnProfile && (
+                                <button
+                                  type="button"
+                                  className="btn-verify-phone"
+                                  onClick={() => setIsTelegramModalOpen(true)}
+                                  title="Verify with Telegram"
+                                >
+                                  <i className="fa-brands fa-telegram"></i> Verify Now
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       ) : (
                         <span className="empty-info-note">No phone provided.</span>
                       )}
@@ -610,6 +651,24 @@ const UserProfile = () => {
           )}
         </div>
       </div>
+
+      {/* Telegram Phone Verification Modal */}
+      {isOwnProfile && (
+        <TelegramVerificationModal
+          isOpen={isTelegramModalOpen}
+          onClose={() => setIsTelegramModalOpen(false)}
+          userId={id}
+          phone={profile?.phone}
+          onVerified={async () => {
+            try {
+              const updated = await getProfile(id);
+              setProfile(updated);
+            } catch (err) {
+              console.error("Failed to refresh profile:", err);
+            }
+          }}
+        />
+      )}
     </div>
   );
 };

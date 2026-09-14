@@ -1,5 +1,6 @@
 import db from '../db/db.js';
 import { sendVerificationEmail } from '../services/emailService.js';
+import { createTelegramVerificationToken } from '../services/telegramBot.js';
 
 const otpStore = new Map();
 
@@ -507,5 +508,74 @@ export const verifyCode = async (req, res) => {
   } catch (error) {
     console.error("verifyCode error:", error);
     res.status(500).json({ message: "Failed to verify code." });
+  }
+};
+
+export const createTelegramSession = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (Number(id) !== req.user.id && req.user.role !== 'admin') {
+      return res.status(403).json({ message: "Forbidden. You can only verify your own profile." });
+    }
+
+    const profileResult = await db.query(
+      'SELECT phone, phone_verified FROM profiles WHERE user_id = $1',
+      [id]
+    );
+
+    if (profileResult.rows.length === 0) {
+      return res.status(404).json({ message: "Profile not found." });
+    }
+
+    const { phone, phone_verified } = profileResult.rows[0];
+
+    if (!phone || !phone.trim()) {
+      return res.status(400).json({ message: "Please enter and save a phone number in your profile first." });
+    }
+
+    if (phone_verified) {
+      return res.json({
+        alreadyVerified: true,
+        message: "This phone number is already verified."
+      });
+    }
+
+    const token = createTelegramVerificationToken(id, phone);
+    const botUsername = process.env.TELEGRAM_BOT_USERNAME || 'localservicesverifybot';
+    const botUrl = `https://t.me/${botUsername}?start=${token}`;
+
+    res.json({
+      token,
+      botUsername,
+      botUrl,
+      phone
+    });
+  } catch (error) {
+    console.error("createTelegramSession error:", error);
+    res.status(500).json({ message: "Failed to create Telegram verification session." });
+  }
+};
+
+export const getPhoneVerificationStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const profileResult = await db.query(
+      'SELECT phone, phone_verified FROM profiles WHERE user_id = $1',
+      [id]
+    );
+
+    if (profileResult.rows.length === 0) {
+      return res.status(404).json({ message: "Profile not found." });
+    }
+
+    res.json({
+      phone_verified: Boolean(profileResult.rows[0].phone_verified),
+      phone: profileResult.rows[0].phone
+    });
+  } catch (error) {
+    console.error("getPhoneVerificationStatus error:", error);
+    res.status(500).json({ message: "Failed to check verification status." });
   }
 };

@@ -8,7 +8,9 @@ import {
   addSocialLink,
   deleteSocialLink,
   requestVerification,
-  verifyCode
+  verifyCode,
+  createTelegramSession,
+  getPhoneVerificationStatus
 } from "../controllers/profileController.js";
 
 import upload from '../middleware/updload.js';
@@ -61,6 +63,18 @@ router.post(
   "/:id/verify/confirm",
   verifyToken,
   verifyCode
+);
+
+router.post(
+  "/:id/verify/telegram-session",
+  verifyToken,
+  createTelegramSession
+);
+
+router.get(
+  "/:id/verify/phone-status",
+  verifyToken,
+  getPhoneVerificationStatus
 );
 
 export default router;
