@@ -15,16 +15,13 @@ const Footer = () => {
               Connect with skilled professionals in your community for any task, or offer your own expertise and start earning today.
             </p>
             <div className="footer-socials">
-              <a href="#" className="social-link" aria-label="Facebook">
-                <i className="fa-brands fa-facebook-f"></i>
+              <a href="https://t.me/Bereketme_10" className="social-link" aria-label="Telegram">
+                <i className="fa-brands fa-telegram"></i>
               </a>
-              <a href="#" className="social-link" aria-label="Twitter">
-                <i className="fa-brands fa-twitter"></i>
-              </a>
-              <a href="#" className="social-link" aria-label="Instagram">
+              <a href="https://www.instagram.com/b_e_c_k_.a/" className="social-link" aria-label="Instagram">
                 <i className="fa-brands fa-instagram"></i>
               </a>
-              <a href="#" className="social-link" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/in/bereket-melaku/" className="social-link" aria-label="LinkedIn">
                 <i className="fa-brands fa-linkedin-in"></i>
               </a>
             </div>
@@ -36,8 +33,19 @@ const Footer = () => {
             <nav className="footer-nav">
               <Link to="/services" className="footer-link">Browse Services</Link>
               <Link to="/services/new" className="footer-link">Offer a Service</Link>
-              <Link to="#" className="footer-link">How it Works</Link>
-              <Link to="#" className="footer-link">Help & Support</Link>
+              <Link
+                to="/#how-it-works"
+                className="footer-link"
+                onClick={() => {
+                  const el = document.getElementById('how-it-works');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+              >
+                How it Works
+              </Link>
+              <Link to="https://t.me/Bereketme_10" className="footer-link">Help & Support</Link>
             </nav>
           </div>
 
@@ -47,10 +55,10 @@ const Footer = () => {
             <p className="subscribe-text">Get the latest updates, offers and stories delivered to your inbox.</p>
             <form className="subscribe-form" onSubmit={(e) => e.preventDefault()}>
               <div className="subscribe-input-group">
-                <input 
-                  type="email" 
-                  placeholder="Enter your email" 
-                  required 
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  required
                   className="subscribe-input"
                 />
                 <button type="submit" className="subscribe-button">Subscribe</button>

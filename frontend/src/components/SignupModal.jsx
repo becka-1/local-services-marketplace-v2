@@ -17,6 +17,8 @@ const SignupModal = ({ isOpen, onClose, onSwitchToLogin }) => {
     confirmPassword: '',
   });
   const [code, setCode] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -93,6 +95,8 @@ const SignupModal = ({ isOpen, onClose, onSwitchToLogin }) => {
       setStep(1);
       setCode('');
       setError('');
+      setShowPassword(false);
+      setShowConfirmPassword(false);
     }, 300);
   };
 
@@ -153,25 +157,47 @@ const SignupModal = ({ isOpen, onClose, onSwitchToLogin }) => {
                 <div className="form-row">
                   <div className="form-group">
                     <label>Password</label>
-                    <input
-                      type="password"
-                      name="password"
-                      value={formData.password}
-                      onChange={handleChange}
-                      required
-                      placeholder="Min 6 chars"
-                    />
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        name="password"
+                        value={formData.password}
+                        onChange={handleChange}
+                        required
+                        placeholder="Min 6 chars"
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowPassword(!showPassword)}
+                        tabIndex="-1"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      >
+                        <i className={`fa-regular ${showPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                      </button>
+                    </div>
                   </div>
                   <div className="form-group">
                     <label>Confirm Password</label>
-                    <input
-                      type="password"
-                      name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleChange}
-                      required
-                      placeholder="Repeat password"
-                    />
+                    <div className="password-input-wrapper">
+                      <input
+                        type={showConfirmPassword ? 'text' : 'password'}
+                        name="confirmPassword"
+                        value={formData.confirmPassword}
+                        onChange={handleChange}
+                        required
+                        placeholder="Repeat password"
+                      />
+                      <button
+                        type="button"
+                        className="password-toggle-btn"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        tabIndex="-1"
+                        aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                      >
+                        <i className={`fa-regular ${showConfirmPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                      </button>
+                    </div>
                   </div>
                 </div>
 

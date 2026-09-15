@@ -9,6 +9,7 @@ const ForgotPasswordModal = ({ isOpen, onClose, onSwitchToLogin }) => {
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
   
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -131,14 +132,25 @@ const ForgotPasswordModal = ({ isOpen, onClose, onSwitchToLogin }) => {
               </div>
               <div className="form-group">
                 <label>New Password</label>
-                <input
-                  type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  required
-                  placeholder="Enter new password"
-                  minLength="6"
-                />
+                <div className="password-input-wrapper">
+                  <input
+                    type={showNewPassword ? 'text' : 'password'}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    required
+                    placeholder="Enter new password"
+                    minLength="6"
+                  />
+                  <button
+                    type="button"
+                    className="password-toggle-btn"
+                    onClick={() => setShowNewPassword(!showNewPassword)}
+                    tabIndex="-1"
+                    aria-label={showNewPassword ? 'Hide password' : 'Show password'}
+                  >
+                    <i className={`fa-regular ${showNewPassword ? 'fa-eye-slash' : 'fa-eye'}`}></i>
+                  </button>
+                </div>
               </div>
               <button type="submit" className="btn-primary auth-btn-submit" disabled={loading}>
                 {loading ? 'Resetting...' : 'Reset Password'}

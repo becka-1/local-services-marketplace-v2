@@ -198,7 +198,7 @@ export const getMe = async (req, res) => {
     const userId = req.user.id;
 
     const userResult = await db.query(
-      `SELECT u.id, u.email, u.role, p.name, p.profile_picture IS NOT NULL AS has_profile_picture
+      `SELECT u.id, u.email, u.role, (u.password_hash IS NOT NULL) AS has_password, p.name, p.profile_picture IS NOT NULL AS has_profile_picture
        FROM users u 
        LEFT JOIN profiles p ON u.id = p.user_id 
        WHERE u.id = $1`, 
@@ -371,3 +371,53 @@ export const forgotPasswordReset = async (req, res) => {
     res.status(500).json({ message: 'Server error during password reset.' });
   }
 };
+
+export const changePassword = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { currentPassword, newPassword, confirmPassword } = req.body;
+
+    if (!newPassword) {
+      return res.status(400).json({ message: 'New password is required.' });
+    }
+
+    if (newPassword.length < 6) {
+      return res.status(400).json({ message: 'New password must be at least 6 characters long.' });
+    }
+
+    if (confirmPassword !== undefined && newPassword !== confirmPassword) {
+      return res.status(400).json({ message: 'New passwords do not match.' });
+    }
+
+    const userResult = await db.query('SELECT id, password_hash FROM users WHERE id = $1', [userId]);
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ message: 'User not found.' });
+    }
+
+    const user = userResult.rows[0];
+
+    // If user already has a password set, verify their current password
+    if (user.password_hash) {
+      if (!currentPassword) {
+        return res.status(400).json({ message: 'Current password is required.' });
+      }
+
+      const isMatch = await bcrypt.compare(currentPassword, user.password_hash);
+      if (!isMatch) {
+        return res.status(400).json({ message: 'Current password is incorrect.' });
+      }
+    }
+
+    // Hash the new password and update
+    const saltRounds = 10;
+    const passwordHash = await bcrypt.hash(newPassword, saltRounds);
+
+    await db.query('UPDATE users SET password_hash = $1 WHERE id = $2', [passwordHash, userId]);
+
+    res.json({ message: 'Password updated successfully!' });
+  } catch (error) {
+    console.error('Change Password Error:', error);
+    res.status(500).json({ message: 'Server error while updating password.' });
+  }
+};
+

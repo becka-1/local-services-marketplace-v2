@@ -1,5 +1,5 @@
 import express from 'express';
-import { registerRequest, registerConfirm, login, logout, getMe, googleLogin, forgotPasswordRequest, forgotPasswordReset } from '../controllers/authController.js';
+import { registerRequest, registerConfirm, login, logout, getMe, googleLogin, forgotPasswordRequest, forgotPasswordReset, changePassword } from '../controllers/authController.js';
 import { verifyToken } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
@@ -13,5 +13,6 @@ router.get('/me', verifyToken, getMe);
 
 router.post('/forgot-password/request', forgotPasswordRequest);
 router.post('/forgot-password/reset', forgotPasswordReset);
+router.put('/change-password', verifyToken, changePassword);
 
 export default router;

@@ -115,6 +115,40 @@
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
 }
 
+.auth-form .password-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.auth-form .password-input-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.auth-form .password-toggle-btn {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .auth-form .password-toggle-btn:hover {
+    color: var(--color-primary);
+  }
+}
+
 .auth-btn-submit {
   margin-top: 8px;
   padding: 12px;

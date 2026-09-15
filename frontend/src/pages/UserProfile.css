@@ -375,6 +375,18 @@
   }
 }
 
+.btn-change-password {
+  background: var(--color-surface-muted);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-light-blue);
+}
+@media (hover: hover) {
+  .btn-change-password:hover {
+    background: var(--color-light-blue);
+    color: var(--color-dark);
+  }
+}
+
 .btn-message {
   background: var(--color-primary);
   color: var(--color-surface);

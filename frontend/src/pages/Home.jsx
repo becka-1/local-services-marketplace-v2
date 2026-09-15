@@ -66,7 +66,7 @@ const Home = () => {
       </section>
 
       {/* How it Works Section */}
-      <section className="how-it-works-section">
+      <section id="how-it-works" className="how-it-works-section">
         <h2 className="section-title">How It Works</h2>
         <div className="steps-container">
           <div className="step-card">

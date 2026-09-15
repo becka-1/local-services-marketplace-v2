@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router';
 import { UserProvider } from './context/UserContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import Navbar from './components/Navbar.jsx';
+import ScrollToTop from './components/ScrollToTop.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Services from './pages/Services.jsx';
@@ -22,6 +23,7 @@ function App() {
     <ThemeProvider>
       <UserProvider>
         <div className="app-layout">
+          <ScrollToTop />
           <Navbar />
           <div className="app-content">
             <Routes>

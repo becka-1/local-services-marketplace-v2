@@ -9,6 +9,7 @@ import ProfileAvatar from "../components/ProfileAvatar.jsx";
 import ServiceCard from "../components/ServiceCard.jsx";
 import TelegramVerificationModal from "../components/TelegramVerificationModal.jsx";
 import VerificationModal from "../components/VerificationModal.jsx";
+import ChangePasswordModal from "../components/ChangePasswordModal.jsx";
 import { getSocket } from "../services/socket.js";
 import "./UserProfile.css";
 
@@ -56,6 +57,7 @@ const UserProfile = () => {
   /* verification modals */
   const [isTelegramModalOpen, setIsTelegramModalOpen] = useState(false);
   const [isEmailModalOpen, setIsEmailModalOpen] = useState(false);
+  const [isChangePasswordModalOpen, setIsChangePasswordModalOpen] = useState(false);
 
   const isOwnProfile = Number(id) === Number(currentUserId);
   const isAdmin = currentUser?.role === 'admin';
@@ -383,9 +385,18 @@ const UserProfile = () => {
                 </button>
               )}
               {isOwnProfile && !isEditing && (
-                <Link to={`/users/${profile.user_id}/requests`} className="btn-profile-action btn-my-requests">
-                  <i className="fa-solid fa-clipboard-list"></i> My Requests
-                </Link>
+                <>
+                  <Link to={`/users/${profile.user_id}/requests`} className="btn-profile-action btn-my-requests">
+                    <i className="fa-solid fa-clipboard-list"></i> My Requests
+                  </Link>
+                  <button
+                    type="button"
+                    className="btn-profile-action btn-change-password"
+                    onClick={() => setIsChangePasswordModalOpen(true)}
+                  >
+                    <i className="fa-solid fa-key"></i> {currentUser?.has_password === false ? 'Set Password' : 'Change Password'}
+                  </button>
+                </>
               )}
               {!isOwnProfile && currentUser && !isEditing && (
                 <Link to={`/messages?userId=${profile.user_id}`} className="btn-profile-action btn-message">
@@ -695,6 +706,15 @@ const UserProfile = () => {
               console.error("Failed to refresh profile after email verification:", err);
             }
           }}
+        />
+      )}
+
+      {/* Change Password Modal */}
+      {isOwnProfile && (
+        <ChangePasswordModal
+          isOpen={isChangePasswordModalOpen}
+          onClose={() => setIsChangePasswordModalOpen(false)}
+          hasPassword={currentUser?.has_password !== false}
         />
       )}
     </div>

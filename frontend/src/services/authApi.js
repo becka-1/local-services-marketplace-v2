@@ -49,3 +49,9 @@ export const forgotPasswordReset = async (data) => {
   const response = await api.post("/auth/forgot-password/reset", data);
   return response.data;
 };
+
+export const changePassword = async (passwords) => {
+  const response = await api.put("/auth/change-password", passwords);
+  return response.data;
+};
+
