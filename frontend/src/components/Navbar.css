@@ -1,7 +1,8 @@
 .main-navbar {
   background: color-mix(in srgb, var(--color-surface) 75%, transparent);
-  backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transform: translateZ(0);
   border: 1px solid color-mix(in srgb, var(--color-light-blue) 35%, transparent);
   position: fixed;
   top: 20px;
