@@ -532,6 +532,71 @@ ALTER TABLE ONLY public.services
     ADD CONSTRAINT services_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
+--
+-- TOC entry: conversations
+--
+
+CREATE TABLE public.conversations (
+    id integer NOT NULL,
+    user_one_id integer NOT NULL,
+    user_two_id integer NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT conversations_unique_pair UNIQUE (user_one_id, user_two_id),
+    CONSTRAINT conversations_order_check CHECK (user_one_id < user_two_id)
+);
+
+ALTER TABLE public.conversations OWNER TO postgres;
+
+CREATE SEQUENCE public.conversations_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+ALTER SEQUENCE public.conversations_id_seq OWNER TO postgres;
+ALTER SEQUENCE public.conversations_id_seq OWNED BY public.conversations.id;
+ALTER TABLE ONLY public.conversations ALTER COLUMN id SET DEFAULT nextval('public.conversations_id_seq'::regclass);
+ALTER TABLE ONLY public.conversations ADD CONSTRAINT conversations_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY public.conversations ADD CONSTRAINT conversations_user_one_id_fkey FOREIGN KEY (user_one_id) REFERENCES public.users(id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.conversations ADD CONSTRAINT conversations_user_two_id_fkey FOREIGN KEY (user_two_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+CREATE INDEX idx_conversations_user_one ON public.conversations USING btree (user_one_id);
+CREATE INDEX idx_conversations_user_two ON public.conversations USING btree (user_two_id);
+
+--
+-- TOC entry: messages
+--
+
+CREATE TABLE public.messages (
+    id integer NOT NULL,
+    conversation_id integer NOT NULL,
+    sender_id integer NOT NULL,
+    content text NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    read_at timestamp without time zone
+);
+
+ALTER TABLE public.messages OWNER TO postgres;
+
+CREATE SEQUENCE public.messages_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+ALTER SEQUENCE public.messages_id_seq OWNER TO postgres;
+ALTER SEQUENCE public.messages_id_seq OWNED BY public.messages.id;
+ALTER TABLE ONLY public.messages ALTER COLUMN id SET DEFAULT nextval('public.messages_id_seq'::regclass);
+ALTER TABLE ONLY public.messages ADD CONSTRAINT messages_pkey PRIMARY KEY (id);
+ALTER TABLE ONLY public.messages ADD CONSTRAINT messages_conversation_id_fkey FOREIGN KEY (conversation_id) REFERENCES public.conversations(id) ON DELETE CASCADE;
+ALTER TABLE ONLY public.messages ADD CONSTRAINT messages_sender_id_fkey FOREIGN KEY (sender_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+CREATE INDEX idx_messages_conversation ON public.messages USING btree (conversation_id, created_at);
+
 -- Completed on 2026-08-18 16:21:15
 
 --
